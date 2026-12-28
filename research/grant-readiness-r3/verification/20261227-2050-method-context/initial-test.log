@@ -1,0 +1,6 @@
+=== RUN   TestExactContext
+    context_test.go:96: missing context negative control
+--- FAIL: TestExactContext (0.00s)
+FAIL
+exit status 1
+FAIL	research.local/neo	0.009s

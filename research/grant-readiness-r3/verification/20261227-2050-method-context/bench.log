@@ -1,0 +1,36 @@
+goos: linux
+goarch: amd64
+pkg: research.local/neo
+cpu: AMD EPYC 9V74 80-Core Processor                
+BenchmarkContext/case0/base         	    6357	      5643 ns/op	    4864 B/op	       1 allocs/op
+BenchmarkContext/case0/base         	    7467	      5847 ns/op	    4864 B/op	       1 allocs/op
+BenchmarkContext/case0/base         	    6841	      5834 ns/op	    4864 B/op	       1 allocs/op
+BenchmarkContext/case0/base         	    5839	      5825 ns/op	    4864 B/op	       1 allocs/op
+BenchmarkContext/case0/base         	    5814	      6167 ns/op	    4864 B/op	       1 allocs/op
+BenchmarkContext/case0/exact        	    3756	      8802 ns/op	    4864 B/op	       1 allocs/op
+BenchmarkContext/case0/exact        	    4034	     12905 ns/op	    4864 B/op	       1 allocs/op
+BenchmarkContext/case0/exact        	    3727	      8760 ns/op	    4864 B/op	       1 allocs/op
+BenchmarkContext/case0/exact        	    4124	      9278 ns/op	    4864 B/op	       1 allocs/op
+BenchmarkContext/case0/exact        	    4690	      9648 ns/op	    4864 B/op	       1 allocs/op
+BenchmarkContext/case1/base         	    7231	      5519 ns/op	    4864 B/op	       1 allocs/op
+BenchmarkContext/case1/base         	    7364	      5679 ns/op	    4864 B/op	       1 allocs/op
+BenchmarkContext/case1/base         	    7465	      5523 ns/op	    4864 B/op	       1 allocs/op
+BenchmarkContext/case1/base         	    6218	      5493 ns/op	    4864 B/op	       1 allocs/op
+BenchmarkContext/case1/base         	    6628	      5459 ns/op	    4864 B/op	       1 allocs/op
+BenchmarkContext/case1/exact        	   10000	      3335 ns/op	    4864 B/op	       1 allocs/op
+BenchmarkContext/case1/exact        	   10000	      3328 ns/op	    4864 B/op	       1 allocs/op
+BenchmarkContext/case1/exact        	   10000	      3344 ns/op	    4864 B/op	       1 allocs/op
+BenchmarkContext/case1/exact        	   10000	      3561 ns/op	    4864 B/op	       1 allocs/op
+BenchmarkContext/case1/exact        	   10000	      3355 ns/op	    4864 B/op	       1 allocs/op
+BenchmarkContext/case2/base         	    4170	      8278 ns/op	    6912 B/op	     129 allocs/op
+BenchmarkContext/case2/base         	    4966	      8226 ns/op	    6912 B/op	     129 allocs/op
+BenchmarkContext/case2/base         	    4945	     12338 ns/op	    6912 B/op	     129 allocs/op
+BenchmarkContext/case2/base         	    4954	      8421 ns/op	    6912 B/op	     129 allocs/op
+BenchmarkContext/case2/base         	    4953	      8342 ns/op	    6912 B/op	     129 allocs/op
+BenchmarkContext/case2/exact        	    8053	      5361 ns/op	    4992 B/op	       9 allocs/op
+BenchmarkContext/case2/exact        	    7261	      5395 ns/op	    4992 B/op	       9 allocs/op
+BenchmarkContext/case2/exact        	    6680	      5559 ns/op	    4992 B/op	       9 allocs/op
+BenchmarkContext/case2/exact        	    6780	      5445 ns/op	    4992 B/op	       9 allocs/op
+BenchmarkContext/case2/exact        	    7635	      5284 ns/op	    4992 B/op	       9 allocs/op
+PASS
+ok  	research.local/neo	1.285s

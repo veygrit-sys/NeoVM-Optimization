@@ -1,0 +1,5 @@
+Lean (version 4.30.0, x86_64-unknown-linux-gnu, commit d024af099ca4bf2c86f649261ebf59565dc8c622, Release)
+'ParserContext.reuse_key' does not depend on any axioms
+'ParserContext.code_only_insufficient' does not depend on any axioms
+'BoundedReuse.step_correct' depends on axioms: [propext]
+'NeoBatch.empty_cache_correct' depends on axioms: [propext, Quot.sound]

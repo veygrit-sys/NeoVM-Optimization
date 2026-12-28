@@ -1,0 +1,104 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[no-math]{fontspec}
+\usepackage{amsmath,amssymb,geometry,booktabs,array,fancyhdr,hyperref}
+\geometry{left=25mm,right=25mm,top=25mm,bottom=25mm,headheight=15pt}
+\setmainfont{Noto Serif CJK JP}
+\setsansfont{Noto Sans CJK JP}
+\hypersetup{hidelinks,pdfauthor={veygrit-sys},pdftitle={Neo Foundation research v1.1}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small veygrit-sys}
+\fancyhead[R]{\small Neo Foundation | v1.1}
+\fancyfoot[C]{\thepage}
+\setlength\parindent{0pt}
+\setlength\parskip{6pt}
+\setlength\emergencystretch{3em}
+\renewcommand{\arraystretch}{1.2}
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries Adaptive Structural Validation and Formal Verification for NeoVM\par}
+\vspace{9pt}veygrit-sys\par
+\small 27 December 2026 | Version 1.1 | Private research manuscript (not peer reviewed)
+\end{center}
+
+\section*{Abstract}
+We evaluate exact-byte reuse of pure structural script-validation verdicts before NeoVM execution. The reference is NeoSPCC neo-go v0.125.0, not an end-to-end benchmark of the native C\# VM. Across 780,520 verdict observations spanning 16 witness scripts (nine distinct) from eight public mainnet blocks and synthetic repeated inputs, no disagreements were observed. In a 16-repeat cohort the speedup was 2.06 and allocated bytes fell by 45.7\%; one pass over the recorded cohort regressed to 0.54. Lean 4.30.0 proves batch equivalence for an arbitrary pure verdict function. This is not a proof of the entire VM, consensus, signature authenticity or implementation refinement.
+
+\textbf{Keywords:} NeoVM, structural validation, memoization, differential testing, formal verification
+\section{Problem and comparison boundary}
+Reuse repeated script checks only when the original order, exact error text and per-input verdict remain unchanged. Execution results dependent on state, contracts, fees, forks or call context are outside the cache. The fixed reference is \allowbreak{}\texttt{scparser.\allowbreak{}IsScriptCorrect(script,nil)}\allowbreak{}: the optimization reduces calls without replacing the upstream check. The version, MIT license and dependency hashes of neo-go are documented in go.mod and go.sum in the experiment directory.
+
+The observed result includes error strings, not just Boolean success. We do not compress different scripts into approximate keys. Sound reuse and a beneficial cost are separate claims. The main comparison is structural validation; a separate experiment covers upstream Go VM.Reset reuse. An existing Reset capability is not claimed as a novel invention.
+
+\section{Model and algorithm}
+Let $K$ be keys, $V$ verdicts and $f:K\to V$ a fixed pure verdict. A cache $C$ is a finite list of key-value pairs, sound when
+\begin{equation}
+ S_f(C)\iff \forall (k,v)\in C,\ v=f(k).
+\end{equation}
+Preserve output order. For first key $k$, return its cached value on a hit; on a miss compute $f(k)$ and insert it. Recurse on the rest. Write $B_f(C,L)$ for the output list. Then
+\begin{equation}
+ S_f(C)\Longrightarrow B_f(C,L)=\operatorname{map}(f,L).
+\end{equation}
+Proof: the empty list is immediate. A hit equals $f(k)$ by soundness; insertion on a miss preserves soundness. Apply the induction hypothesis to the remaining list. The empty-cache corollary covers all finite lists in the definition. The corresponding Lean declarations are \allowbreak{}\texttt{NeoBatch.\allowbreak{}lookup\_\allowbreak{}sound}\allowbreak{}, \allowbreak{}\texttt{batch\_\allowbreak{}correct}\allowbreak{} and \allowbreak{}\texttt{empty\_\allowbreak{}cache\_\allowbreak{}correct}\allowbreak{}; the model permits arbitrary decidable key equality.
+
+The implementation uses the full script bytes as a string key and avoids copying keys on hits, unlike the original all-copy candidate. Runtime state, correctness of the upstream parser and Go reference, string and map semantics are outside the Lean model. Refinement of the code is future work.
+
+\section{Cost model and selection criterion}
+For $N$ checks with mean cost $a$, $D$ distinct keys, cost $h$ per lookup and additional miss cost $m$, a simplified model gives
+\begin{equation}
+ T_0=Na,\quad T_1=Da+Nh+Dm.
+\end{equation}
+Under these assumptions the necessary and sufficient condition for speedup is
+\begin{equation}
+ (N-D)a>Nh+Dm.
+\end{equation}
+This is not an empirically fitted guarantee. Heterogeneous lengths, check difficulty, allocation and GC require itemwise sums or measurement. Do not enable caching by default on cohorts with unknown repeat rates. Measure selection overhead and errors in estimated break-even points on held-out histories.
+
+\section{Inputs and validation protocol}
+Read-only public COZ RPC getblock JSON supplied two witness scripts per block across eight blocks. The returned blocks contain no transactions; the data do not generalize to actual transaction scripts. Response SHA-256, block hashes and scripts were retained in live.json. Independent consensus authentication and signature verification were not performed.
+
+We checked exact verdict agreement across 780,520 observations including repetitions of 30,004 synthetic scripts and 16 recorded scripts. All 16 passed structural validation; nine were distinct. The observation count is not a count of independent mainnet samples. Two failed alternate RPC attempts were retained. The prior 50 shortening cases were rerun. Timing figures are archived R2 measurements; this edition reruns Go tests and Lean, not timing.
+
+\section{Measurements and negative results}
+Five 100 ms samples ran on a single CPU with a baseline that invokes the upstream check every time. Ratios divide baseline time by the new time.
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Cohort & Base ns & New ns & Ratio & Alloc. B/op\\
+\midrule
+16 recorded scripts, once & 1173 & 2187 & 0.54 & 1024 / 4712\\
+Replay, 4 repeats & 4566 & 3441 & 1.33 & 4224 / 5608\\
+Replay, 16 repeats & 18150 & 8793 & 2.06 & 17152 / 9320\\
+\bottomrule
+\end{tabular}
+\caption{Same CPU, median of five samples, including setup and output. Allocation: baseline / new.}
+\end{table}
+
+For 16 repeats, allocation reduction is $(17152-9320)/17152=45.66\%$. Allocation increases for four repeats; one pass regresses in time. The original memoization candidate lost on all cohorts and its log is retained. These are not peak RSS or full-node throughput measurements. Separately, VM.Reset agrees with a fresh VM on state, gas, stack and errors in 500 executions. Synthetic k0 median moves from 883.3 to 666.6 ns; k8 from 2496 to 2350 ns; k64 from 13717 to 13393 ns. These use a constant synthetic price and budget, not chain gas or total node speed.
+
+\section{Proof, limitations and grant acceptance}
+The all-finite-input model equivalence was recompiled in Lean, with no \allowbreak{}\texttt{sorryAx}\allowbreak{} and only standard axioms. Distinguish full theorem proof of the model, finite implementation comparisons, native C\# execution, chain execution and formal refinement. Novelty is unestablished; memoization itself is known. Evaluate differentiation through Neo-specific conditional acceptance and reproducible engineering.
+
+Next acceptance milestones: (1) multiple periods including transaction-bearing blocks, independent nodes and headers; (2) pinned C\# execution with matching fees, forks, types, state and faults; (3) selection-inclusive comparison on short and unique scripts; (4) implementation refinement in Lean for Go and C\#; (5) independent reproduction and reporting. Eligibility, budget, publication rights and approval are separate gates. No external application, real funds, signing or deployment.
+
+\section{Reproduction and references}
+For pinned R2 run \allowbreak{}\texttt{GOMAXPROCS=2\allowbreak{} GOPROXY=off\allowbreak{} go\allowbreak{} test\allowbreak{} -v\allowbreak{} -count=1}\allowbreak{}; benchmark on one CPU, five 100 ms samples with benchmem. Compile \allowbreak{}\texttt{lean\allowbreak{} -DwarningAsError=true\allowbreak{} Proof.\allowbreak{}lean}\allowbreak{}. Go 1.26.6 and Lean 4.30.0. Inputs, implementation, complete timing samples, failed initial attempt and rerun logs are retained in the private research directory. This manuscript organizes and rechecks archived evidence. AI assisted drafting, code and formalization; no external peer review occurred.
+\begin{enumerate}
+\item NeoSPCC, \href{https://github.com/nspcc-dev/neo-go/tree/v0.125.0}{neo-go v0.125.0}, scparser and VM.
+\item Neo, \href{https://docs.neo.org/docs/n3/reference/rpc/getblock.html}{getblock RPC documentation}; \href{https://neo.org/eco}{ecosystem / grants}.
+\item veygrit-sys, \href{https://github.com/veygrit-sys/Neo-Protocol-Research/tree/a0228953e1416b793801d1040ed97f6db7e8b5f0/research/grant-readiness-r2}{R2 evidence}, 2026-12-27. private.
+\end{enumerate}
+
+\clearpage
+\section{Reuse conditioned on method positions}
+Let $F(x,M)$ be the structural check in neo-go v0.125.0 for full script bytes $x$ and method positions $M$. The previous byte comparison applies in a fixed method context.
+\begin{equation}
+ (x,M)=(x',M')\ \Longrightarrow\ F(x,M)=F(x',M').
+\end{equation}
+A method start inside an operand can change the verdict with identical bytes. The two-input scheme and the official Go parser applied row by row agreed on 13,968 observations across three synthetic prefix families. The byte-only control differed 2,280 times. We reran this finite test and recompiled the abstract congruence and separation lemmas in Lean. Concrete parser refinement remains open.
+\par Archived medians for all 256 verdicts in five runs each were 5,834 to 9,278 ns for unique inputs, 5,519 to 3,344 ns for repeated inputs and 8,342 to 5,395 ns for mixed methods. Allocated bytes fell from 6,912 to 4,992 in the mixed batch. The unique case regressed. A separate 32-script window test also ran 6.1\% slower on unique scripts than the direct baseline. Native C\# execution, transaction-bearing samples, state, gas, forks, faults and peak RSS remain untested.
+\par\noindent\href{https://github.com/veygrit-sys/Neo-Protocol-Research/tree/5cf175e54051ecf686de3c01366738bb8bce92c8/research/grant-readiness-r3}{veygrit-sys (2026). R3 native Go library checks and timing.}
+
+\end{document}

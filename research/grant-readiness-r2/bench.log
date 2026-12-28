@@ -1,0 +1,66 @@
+goos: linux
+goarch: amd64
+pkg: research.local/neo
+cpu: AMD EPYC 9V74 80-Core Processor                
+BenchmarkAnalyze/real_rep1/cache=false         	  101220	      1173 ns/op	        16.00 scripts/op	    1024 B/op	      17 allocs/op
+BenchmarkAnalyze/real_rep1/cache=false         	   92138	      1153 ns/op	        16.00 scripts/op	    1024 B/op	      17 allocs/op
+BenchmarkAnalyze/real_rep1/cache=false         	   97076	      1183 ns/op	        16.00 scripts/op	    1024 B/op	      17 allocs/op
+BenchmarkAnalyze/real_rep1/cache=false         	   96825	      1157 ns/op	        16.00 scripts/op	    1024 B/op	      17 allocs/op
+BenchmarkAnalyze/real_rep1/cache=false         	   95523	      1201 ns/op	        16.00 scripts/op	    1024 B/op	      17 allocs/op
+BenchmarkAnalyze/real_rep1/cache=true          	   52029	      2155 ns/op	        16.00 scripts/op	    4712 B/op	      29 allocs/op
+BenchmarkAnalyze/real_rep1/cache=true          	   53485	      2196 ns/op	        16.00 scripts/op	    4712 B/op	      29 allocs/op
+BenchmarkAnalyze/real_rep1/cache=true          	   54063	      2187 ns/op	        16.00 scripts/op	    4712 B/op	      29 allocs/op
+BenchmarkAnalyze/real_rep1/cache=true          	   55084	      2166 ns/op	        16.00 scripts/op	    4712 B/op	      29 allocs/op
+BenchmarkAnalyze/real_rep1/cache=true          	   54384	      2205 ns/op	        16.00 scripts/op	    4712 B/op	      29 allocs/op
+BenchmarkAnalyze/real_rep4/cache=false         	   25124	      6289 ns/op	        64.00 scripts/op	    4224 B/op	      65 allocs/op
+BenchmarkAnalyze/real_rep4/cache=false         	   25638	      4566 ns/op	        64.00 scripts/op	    4224 B/op	      65 allocs/op
+BenchmarkAnalyze/real_rep4/cache=false         	   26436	      4556 ns/op	        64.00 scripts/op	    4224 B/op	      65 allocs/op
+BenchmarkAnalyze/real_rep4/cache=false         	   26055	      4530 ns/op	        64.00 scripts/op	    4224 B/op	      65 allocs/op
+BenchmarkAnalyze/real_rep4/cache=false         	   26436	      4643 ns/op	        64.00 scripts/op	    4224 B/op	      65 allocs/op
+BenchmarkAnalyze/real_rep4/cache=true          	   33818	      3441 ns/op	        64.00 scripts/op	    5608 B/op	      29 allocs/op
+BenchmarkAnalyze/real_rep4/cache=true          	   34671	      3461 ns/op	        64.00 scripts/op	    5608 B/op	      29 allocs/op
+BenchmarkAnalyze/real_rep4/cache=true          	   31785	      3593 ns/op	        64.00 scripts/op	    5608 B/op	      29 allocs/op
+BenchmarkAnalyze/real_rep4/cache=true          	   34782	      3437 ns/op	        64.00 scripts/op	    5608 B/op	      29 allocs/op
+BenchmarkAnalyze/real_rep4/cache=true          	   33886	      3437 ns/op	        64.00 scripts/op	    5608 B/op	      29 allocs/op
+BenchmarkAnalyze/real_rep16/cache=false        	    6061	     18095 ns/op	       256.0 scripts/op	   17152 B/op	     257 allocs/op
+BenchmarkAnalyze/real_rep16/cache=false        	    7627	     18150 ns/op	       256.0 scripts/op	   17152 B/op	     257 allocs/op
+BenchmarkAnalyze/real_rep16/cache=false        	    6483	     18282 ns/op	       256.0 scripts/op	   17152 B/op	     257 allocs/op
+BenchmarkAnalyze/real_rep16/cache=false        	    5688	     25243 ns/op	       256.0 scripts/op	   17152 B/op	     257 allocs/op
+BenchmarkAnalyze/real_rep16/cache=false        	    6769	     18097 ns/op	       256.0 scripts/op	   17152 B/op	     257 allocs/op
+BenchmarkAnalyze/real_rep16/cache=true         	   13798	      8456 ns/op	       256.0 scripts/op	    9320 B/op	      29 allocs/op
+BenchmarkAnalyze/real_rep16/cache=true         	   13731	      8876 ns/op	       256.0 scripts/op	    9320 B/op	      29 allocs/op
+BenchmarkAnalyze/real_rep16/cache=true         	   13569	      8976 ns/op	       256.0 scripts/op	    9320 B/op	      29 allocs/op
+BenchmarkAnalyze/real_rep16/cache=true         	   12789	      8793 ns/op	       256.0 scripts/op	    9320 B/op	      29 allocs/op
+BenchmarkAnalyze/real_rep16/cache=true         	   13668	      8709 ns/op	       256.0 scripts/op	    9320 B/op	      29 allocs/op
+BenchmarkReset/k0/reuse=false                  	  119242	       874.0 ns/op	    1152 B/op	      19 allocs/op
+BenchmarkReset/k0/reuse=false                  	  133482	       883.3 ns/op	    1152 B/op	      19 allocs/op
+BenchmarkReset/k0/reuse=false                  	  132224	       892.3 ns/op	    1152 B/op	      19 allocs/op
+BenchmarkReset/k0/reuse=false                  	  130244	       882.5 ns/op	    1152 B/op	      19 allocs/op
+BenchmarkReset/k0/reuse=false                  	  129249	       886.7 ns/op	    1152 B/op	      19 allocs/op
+BenchmarkReset/k0/reuse=true                   	  165960	       655.4 ns/op	     592 B/op	      14 allocs/op
+BenchmarkReset/k0/reuse=true                   	  167241	       858.0 ns/op	     592 B/op	      14 allocs/op
+BenchmarkReset/k0/reuse=true                   	  153273	       666.6 ns/op	     592 B/op	      14 allocs/op
+BenchmarkReset/k0/reuse=true                   	  162786	       661.1 ns/op	     592 B/op	      14 allocs/op
+BenchmarkReset/k0/reuse=true                   	  169796	       679.2 ns/op	     592 B/op	      14 allocs/op
+BenchmarkReset/k8/reuse=false                  	   49297	      2496 ns/op	    2240 B/op	      59 allocs/op
+BenchmarkReset/k8/reuse=false                  	   49188	      2413 ns/op	    2240 B/op	      59 allocs/op
+BenchmarkReset/k8/reuse=false                  	   48564	      2588 ns/op	    2240 B/op	      59 allocs/op
+BenchmarkReset/k8/reuse=false                  	   48620	      2452 ns/op	    2240 B/op	      59 allocs/op
+BenchmarkReset/k8/reuse=false                  	   46282	      2751 ns/op	    2240 B/op	      59 allocs/op
+BenchmarkReset/k8/reuse=true                   	   51986	      2252 ns/op	    1680 B/op	      54 allocs/op
+BenchmarkReset/k8/reuse=true                   	   51883	      2361 ns/op	    1680 B/op	      54 allocs/op
+BenchmarkReset/k8/reuse=true                   	   51165	      2380 ns/op	    1680 B/op	      54 allocs/op
+BenchmarkReset/k8/reuse=true                   	   53547	      2190 ns/op	    1680 B/op	      54 allocs/op
+BenchmarkReset/k8/reuse=true                   	   52060	      2350 ns/op	    1680 B/op	      54 allocs/op
+BenchmarkReset/k64/reuse=false                 	   10000	     14885 ns/op	    9857 B/op	     339 allocs/op
+BenchmarkReset/k64/reuse=false                 	   10000	     16727 ns/op	    9857 B/op	     339 allocs/op
+BenchmarkReset/k64/reuse=false                 	    9414	     13601 ns/op	    9857 B/op	     339 allocs/op
+BenchmarkReset/k64/reuse=false                 	   10000	     13717 ns/op	    9857 B/op	     339 allocs/op
+BenchmarkReset/k64/reuse=false                 	   10000	     13391 ns/op	    9857 B/op	     339 allocs/op
+BenchmarkReset/k64/reuse=true                  	   10000	     13393 ns/op	    9297 B/op	     334 allocs/op
+BenchmarkReset/k64/reuse=true                  	   10000	     13147 ns/op	    9297 B/op	     334 allocs/op
+BenchmarkReset/k64/reuse=true                  	   10000	     13479 ns/op	    9297 B/op	     334 allocs/op
+BenchmarkReset/k64/reuse=true                  	   10000	     13754 ns/op	    9297 B/op	     334 allocs/op
+BenchmarkReset/k64/reuse=true                  	   10000	     12847 ns/op	    9297 B/op	     334 allocs/op
+PASS
+ok  	research.local/neo	8.908s

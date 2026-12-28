@@ -1,0 +1,16 @@
+goos: linux
+goarch: amd64
+pkg: research.local/neo
+cpu: AMD EPYC 9V74 80-Core Processor                
+BenchmarkMisleadingPrefix/base         	   26464	      4421 ns/op	    4864 B/op	       1 allocs/op
+BenchmarkMisleadingPrefix/base         	   27045	      4341 ns/op	    4864 B/op	       1 allocs/op
+BenchmarkMisleadingPrefix/base         	   26550	      4583 ns/op	    4864 B/op	       1 allocs/op
+BenchmarkMisleadingPrefix/base         	   26515	      4338 ns/op	    4864 B/op	       1 allocs/op
+BenchmarkMisleadingPrefix/base         	   27523	      4361 ns/op	    4864 B/op	       1 allocs/op
+BenchmarkMisleadingPrefix/guard        	   20868	      5639 ns/op	    4864 B/op	       1 allocs/op
+BenchmarkMisleadingPrefix/guard        	   20336	      5669 ns/op	    4864 B/op	       1 allocs/op
+BenchmarkMisleadingPrefix/guard        	   20554	      5733 ns/op	    4864 B/op	       1 allocs/op
+BenchmarkMisleadingPrefix/guard        	   21430	      5650 ns/op	    4864 B/op	       1 allocs/op
+BenchmarkMisleadingPrefix/guard        	   21340	      7013 ns/op	    4864 B/op	       1 allocs/op
+PASS
+ok  	research.local/neo	1.745s

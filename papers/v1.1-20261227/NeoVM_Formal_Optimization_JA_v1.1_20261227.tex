@@ -1,0 +1,104 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[no-math]{fontspec}
+\usepackage{amsmath,amssymb,geometry,booktabs,array,fancyhdr,hyperref}
+\geometry{left=25mm,right=25mm,top=25mm,bottom=25mm,headheight=15pt}
+\setmainfont{Noto Serif CJK JP}
+\setsansfont{Noto Sans CJK JP}
+\hypersetup{hidelinks,pdfauthor={veygrit-sys},pdftitle={Neo Foundation research v1.1}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small veygrit-sys}
+\fancyhead[R]{\small Neo Foundation | v1.1}
+\fancyfoot[C]{\thepage}
+\setlength\parindent{0pt}
+\setlength\parskip{6pt}
+\setlength\emergencystretch{3em}
+\renewcommand{\arraystretch}{1.2}
+\begin{document}
+\XeTeXlinebreaklocale "ja"\XeTeXlinebreakskip=0pt plus .6pt
+\begin{center}
+{\LARGE\bfseries NeoVMの適応型構造検証最適化と形式検証\par}
+\vspace{9pt}veygrit-sys\par
+\small 2026年12月27日・第1.1版・内部研究稿（未査読）
+\end{center}
+
+\section*{要旨}
+NeoVMの実行前スクリプト構造検証において、同一バイト列の純粋な判定を再利用する方式を検証した。比較対象はNeoSPCCのneo-go v0.125.0であり、ネイティブC\#版のVM全体の性能とは区別する。公開メインネット8ブロックのウィットネス16件（異なるバイト列9件）と合成・反復入力を合わせた780,520件の判定観測で不一致はなかった。反復16回の条件で2.06倍、割当バイト45.7\%減だが、同じ公開標本を一回処理する条件で0.54倍へ退行した。Lean 4.30.0で任意の純粋判定関数のバッチ同値性を証明した。これらはVM全体の正当性、合意、署名認証または実装全体の形式証明を意味しない。
+
+\textbf{キーワード：} NeoVM、構造検証、メモ化、差分試験、形式検証
+\section{問題設定と比較の境界}
+同一スクリプトの再検査を除去しても元の順序・エラー語句・入力単位の判定が変わらない場合に限り、検証基盤へ導入する。状態、契約、料金規則、フォーク、呼出文脈に依存する実行結果はキャッシュ対象外とする。元の比較対象は固定された \allowbreak{}\texttt{scparser.\allowbreak{}IsScriptCorrect(script,nil)}\allowbreak{} であり、Goの既存検査を置き換えず呼出回数を削減する。neo-goのMITライセンスと版、依存ハッシュは実験ディレクトリのgo.mod、go.sumを参照する。
+
+検証の観測値は成功だけでなく失敗時のエラー文字列である。異なるスクリプトを同じ鍵へ圧縮する近似方式は用いない。再利用の正当性と高速化の条件は別の命題である。比較は構造検証のみ、さらに別の実験で公式Go VMのReset再利用を扱う。既存Reset機能は独自発明として数えない。
+
+\section{数理モデルとアルゴリズム}
+鍵集合を $K$、判定集合を $V$、固定した純粋判定を $f:K\to V$ とする。キャッシュ $C$ は鍵・値の有限列で、健全性は
+\begin{equation}
+ S_f(C)\iff \forall (k,v)\in C,\ v=f(k).
+\end{equation}
+出力順を変えず、先頭 $k$ の命中値を返すか、未命中なら $f(k)$ を計算し登録する。いずれも残りの入力へ再帰する。$B_f(C,L)$ をその出力列とすると
+\begin{equation}
+ S_f(C)\Longrightarrow B_f(C,L)=\operatorname{map}(f,L).
+\end{equation}
+証明：空列は自明。先頭が命中なら健全性から値は $f(k)$、未命中なら追加後も健全性を保つ。残りの列へ帰納仮定を適用する。空キャッシュの系により、定義された全有限列で同値になる。Leanの \allowbreak{}\texttt{NeoBatch.\allowbreak{}lookup\_\allowbreak{}sound}\allowbreak{}、\allowbreak{}\texttt{batch\_\allowbreak{}correct}\allowbreak{}、\allowbreak{}\texttt{empty\_\allowbreak{}cache\_\allowbreak{}correct}\allowbreak{} に対応し、抽象定義には任意の決定可能な鍵等値を許す。
+
+実装では完全なバイト列を文字列鍵として用い、初期方式の全件コピーを、未命中時のみコピーする方式へ改善した。実行環境の状態、上流パーサーの正しさ、Go参照・文字列・mapの意味論はLeanのモデル外にあり、実装対応の証明は今後の課題である。
+
+\section{費用モデルと選択条件}
+$N$ 件の平均判定時間を $a$、異なる鍵数を $D$、1件の照合費用を $h$、未命中時の追加費用を $m$ とする簡易モデルでは
+\begin{equation}
+ T_0=Na,\quad T_1=Da+Nh+Dm.
+\end{equation}
+この仮定の下で高速化の必要十分条件は
+\begin{equation}
+ (N-D)a>Nh+Dm.
+\end{equation}
+これは計時データに適合した保証ではない。サイズ、判定難度、割当、GCが異なる場合は項ごとの総和や計測区間に置き換える。重複率が不明な群に既定でキャッシュを付けない。候補選択器の初期調査も計時に含め、未使用の履歴群で損益分岐の誤判定を測る必要がある。
+
+\section{入力と検証手順}
+COZの公開RPCを読み取り専用で利用し、getblockのJSON形式から8ブロックに含まれるウィットネス2件ずつを取り出した。8ブロックには取引が無かったため、実取引スクリプトの一般性を主張しない。公開応答のSHA-256、ブロックハッシュ、スクリプトをlive.jsonに保存した。ブロックの独立合意認証・署名照合は未実施である。
+
+合成30,004件と公開16件の反復を含む780,520観測で完全な判定一致を検査した。公開16件はいずれも構造判定を通過し、異なるものは9件だった。780,520は独立チェーン観測数ではない。二つの代替RPC取得失敗も残した。既存の短縮スクリプト50件を再検査。新規計時は前回R2の保存値で、今回はGoテストとLeanを再実行した。
+
+\section{実測と負の結果}
+タイマは1CPU、100 ms、5回の同一条件で、基準は毎回上流検査を呼ぶ。表の倍率は基準時間を改善時間で割った値である。
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{lrrrr}
+\toprule
+入力群 & 基準 ns & 改善 ns & 倍率 & 割当 B/op\\
+\midrule
+実記録16件、一回 & 1173 & 2187 & 0.54 & 1024 / 4712\\
+合成反復4回 & 4566 & 3441 & 1.33 & 4224 / 5608\\
+合成反復16回 & 18150 & 8793 & 2.06 & 17152 / 9320\\
+\bottomrule
+\end{tabular}
+\caption{同一CPU・各5回の中央値。処理開始から出力までを含む。割当量は基準 / 改善。}
+\end{table}
+
+反復16回で割当バイト削減率は $(17152-9320)/17152=45.66\%$。4回では割当が増加、一回では時間も悪化した。初期メモ化法は全群で遅く、初期ログを保存した。これを成功条件だけの抽出で隠さない。別試験のVM.Resetは500件で新規VMとの状態・gas・スタック・エラー一致を検査し、合成k0の中央値883.3から666.6 ns、k8では2496から2350 ns、k64では13717から13393 nsであった。固定価格・予算の合成試験であり実チェーンgasや全ノード速度ではない。
+
+\section{証明、限界、助成研究の検収}
+Leanでモデルの全有限入力に対する同値性を再コンパイルし、\allowbreak{}\texttt{sorryAx}\allowbreak{} は検出されず、標準公理のみ。モデルの完全な定理証明、有限の実装比較、公式C\#版・チェーン実行・形式精緻化を独立に管理する。新規性未確定で、一般的なメモ化の原理は既知。差異はNeo向けの条件別検収と再現性の実装で評価する。
+
+次の検収では (1) 代表的な取引を含む複数時期、独立なノードとヘッダーの確認、(2) C\#実装の固定コミットで料金・フォーク・型・状態・faultの一致、(3) 入力選択器込みで短尺・非重複の退行を抑える比較、(4) GoとC\#の実装精緻化と全入力Lean対応、(5) 第三者再現と報告を行う。採否、予算、応募資格、公開権利は別ゲートとし、未達を達成扱いしない。外部提出・実資金・署名・デプロイは実施しない。
+
+\section{再現性と参考資料}
+固定R2の手順：\par{\small\texttt{GOMAXPROCS=2 GOPROXY=off go test -v -count=1}}\par ベンチは \allowbreak{}\texttt{GOMAXPROCS=1}\allowbreak{} で5回・100 ms・benchmem。\allowbreak{}\texttt{lean\allowbreak{} -DwarningAsError=true\allowbreak{} Proof.\allowbreak{}lean}\allowbreak{} で形式証明を検査する。Go 1.26.6、Lean 4.30.0。入力・実装・全計時・初期失敗・再実行記録を私有GitHubの同研究ディレクトリに保存した。本稿は保存証拠の整理と再検査であり、AIを執筆・コード・形式化支援に利用した。外部評価は未実施。
+\begin{enumerate}
+\item NeoSPCC, \href{https://github.com/nspcc-dev/neo-go/tree/v0.125.0}{neo-go v0.125.0}, scparser and VM.
+\item Neo, \href{https://docs.neo.org/docs/n3/reference/rpc/getblock.html}{getblock RPC documentation}; \href{https://neo.org/eco}{ecosystem / grants}.
+\item veygrit-sys, \href{https://github.com/veygrit-sys/Neo-Protocol-Research/tree/a0228953e1416b793801d1040ed97f6db7e8b5f0/research/grant-readiness-r2}{R2 evidence}, 2026-12-27. private.
+\end{enumerate}
+
+\clearpage
+\section{メソッド位置を含む再利用条件}
+固定版neo-go v0.125.0の構造検査を $F(x,M)$ とし、スクリプトの全バイト列 $x$ とメソッド位置の集合 $M$ を入力とする。前版のバイト比較は $M$ が固定された場合に限り適用できる。
+\begin{equation}
+ (x,M)=(x',M')\ \Longrightarrow\ F(x,M)=F(x',M').
+\end{equation}
+オペランド内をメソッド開始位置にすると、同じバイト列でも判定は変わる。合成三群の接頭部で、両入力の一致を要求した方式と公式Goパーサの逐次対照が13,968判定で一致。バイトだけをキーにした負対照は2,280件不一致だった。今回同じ有限検査を再実行した。Leanの抽象関数の合同と分離例を再コンパイルした。具体パーサの精緻化は未完。
+\par 保存された各5反復、256行の全判定の中央値は、非反復では5,834 nsから9,278 ns、反復では5,519 nsから3,344 ns、混合では8,342 nsから5,395 ns。混合の割当は6,912→4,992 B/バッチ。重複が少ない場合は退行した。32本窓の別試験でも固有系列は逐次対照より6.1\%遅かった。C\#実行、実取引標本、状態・gas・fork・FAULT、ピークRSSは未確認である。
+\par\noindent\href{https://github.com/veygrit-sys/Neo-Protocol-Research/tree/5cf175e54051ecf686de3c01366738bb8bce92c8/research/grant-readiness-r3}{veygrit-sys (2026). R3 native Go library checks and timing.}
+
+\end{document}

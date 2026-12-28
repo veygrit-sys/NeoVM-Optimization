@@ -1,0 +1,21 @@
+python3 -B <each existing verification check.py> (pinned HEAD)
+Neo-Protocol-Research/research/grant-readiness-r3/verification/20261227-2350-neo357-local-slot/check.py
+{
+  "cases": 217,
+  "agreement": 217,
+  "context_free_disagreement": 102,
+  "condition_classes": 14,
+  "slot_absent": 107
+}
+Neo-Protocol-Research/research/grant-readiness-r3/verification/20261228-0050-neo207-fault-observation/check.py
+{"conditions": 984, "matched": {"CONTINUE": 306, "FAULT": 678, "state_only_loses_prefix_value": 678}, "new_native_samples": 0, "result_stack_initial": "empty, no RET applied"}
+Neo-Protocol-Research/research/grant-readiness-r3/verification/20261228-0150-neo057-stack-domain/check.py
+{"conditions": 504, "dup_nip_identity_requires_nonempty_stack": true, "outcomes": {"CONTINUE": 228, "FAULT": 276}}
+Neo-Protocol-Research/research/grant-readiness-r3/verification/20261228-0250-neo257-static-fee/check.py
+{"conditions": 1372, "equal_limit_success": 196, "over_limit": 784}
+Neo-Protocol-Research/research/grant-readiness-r3/verification/20261228-0350-neo107-checked-fold/check.py
+{"conditions": 22067, "folded": 21200, "missed_fault_with_final_only": 162, "retained": 867}
+Neo-Protocol-Research/research/grant-readiness-r3/verification/20261228-0450-neo457-signed-division/check.py
+{"conditions": 65657, "division_range_fault": 2, "floor_pair_disagrees": 31263, "zero_divisor": 267}
+Neo-Protocol-Research/research/grant-readiness-r3/verification/20261228-0550-neo007-prefix-range/check.py
+{"conditions": 71145, "fault": 1556, "final_only_misses_fault": 552}

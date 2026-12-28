@@ -1,0 +1,38 @@
+{
+  "case0/base": {
+    "median_ns": 5834,
+    "max_ns": 6167,
+    "alloc_bytes": 4864,
+    "trials": 5
+  },
+  "case0/exact": {
+    "median_ns": 9278,
+    "max_ns": 12905,
+    "alloc_bytes": 4864,
+    "trials": 5
+  },
+  "case1/base": {
+    "median_ns": 5519,
+    "max_ns": 5679,
+    "alloc_bytes": 4864,
+    "trials": 5
+  },
+  "case1/exact": {
+    "median_ns": 3344,
+    "max_ns": 3561,
+    "alloc_bytes": 4864,
+    "trials": 5
+  },
+  "case2/base": {
+    "median_ns": 8342,
+    "max_ns": 12338,
+    "alloc_bytes": 6912,
+    "trials": 5
+  },
+  "case2/exact": {
+    "median_ns": 5395,
+    "max_ns": 5559,
+    "alloc_bytes": 4992,
+    "trials": 5
+  }
+}

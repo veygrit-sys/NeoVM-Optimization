@@ -1,0 +1,16 @@
+BenchmarkReuse/1/base 1214.0 1024
+BenchmarkReuse/1/map 2272.0 4712
+BenchmarkReuse/1/reuse 860.0 1024
+BenchmarkReuse/1/guard 863.2 1024
+BenchmarkReuse/4/base 4662.0 4224
+BenchmarkReuse/4/map 3542.0 5608
+BenchmarkReuse/4/reuse 1386.0 1920
+BenchmarkReuse/4/guard 1420.0 1920
+BenchmarkReuse/16/base 18475.0 17152
+BenchmarkReuse/16/map 8750.0 9320
+BenchmarkReuse/16/reuse 3472.0 5632
+BenchmarkReuse/16/guard 3450.0 5632
+BenchmarkReuse/unique/base 4374.0 4864
+BenchmarkReuse/unique/map 31299.0 42683
+BenchmarkReuse/unique/reuse 5631.0 4864
+BenchmarkReuse/unique/guard 4268.0 4864

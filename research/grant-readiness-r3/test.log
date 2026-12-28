@@ -1,0 +1,13 @@
+=== RUN   TestBatch
+    batch_test.go:112: real block witness/tx scripts=16 distinct=9 official structural rejects=0; compared=780520 (includes repeats and synthetic); mismatches=0
+--- PASS: TestBatch (0.57s)
+=== RUN   TestReset
+    batch_test.go:181: fresh vs Reset 500 executions, exact state, gas, stack and error
+--- PASS: TestReset (0.00s)
+=== RUN   TestEquivalent
+--- PASS: TestEquivalent (0.00s)
+=== RUN   TestReuse
+    reuse_test.go:72: observations 66559
+--- PASS: TestReuse (0.06s)
+PASS
+ok  	research.local/neo	0.647s

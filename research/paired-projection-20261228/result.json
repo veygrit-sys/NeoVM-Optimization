@@ -1,0 +1,122 @@
+{
+  "adaptive_rule": "distinct * 2 <= block length",
+  "block_size": 128,
+  "capacity": 64,
+  "cohorts": {
+    "early-only": {
+      "adaptive": {
+        "evaluations": 1928,
+        "median_ns": 2958245,
+        "output_digest": "671c700922675c2dfee730cb56b9390e715fb1d6a4f760c316b3206e71fac747",
+        "p95_ns": 3321242,
+        "peak_rss_kib": 14336,
+        "rows": 2048,
+        "samples": 63
+      },
+      "bounded": {
+        "evaluations": 1928,
+        "median_ns": 3196043,
+        "output_digest": "671c700922675c2dfee730cb56b9390e715fb1d6a4f760c316b3206e71fac747",
+        "p95_ns": 3533733,
+        "peak_rss_kib": 14336,
+        "rows": 2048,
+        "samples": 63
+      },
+      "direct": {
+        "evaluations": 2048,
+        "median_ns": 2973117,
+        "output_digest": "671c700922675c2dfee730cb56b9390e715fb1d6a4f760c316b3206e71fac747",
+        "p95_ns": 3823881,
+        "peak_rss_kib": 14336,
+        "rows": 2048,
+        "samples": 63
+      },
+      "median_speedup": {
+        "adaptive": 1.005,
+        "bounded": 0.93
+      }
+    },
+    "skew": {
+      "adaptive": {
+        "evaluations": 128,
+        "median_ns": 531232,
+        "output_digest": "59157d6c8985f8c18f0a57b9020eaf80e87206fd5410bdaaa411f6fee6ab9e15",
+        "p95_ns": 1148645,
+        "peak_rss_kib": 14336,
+        "rows": 2048,
+        "samples": 63
+      },
+      "bounded": {
+        "evaluations": 8,
+        "median_ns": 279071,
+        "output_digest": "59157d6c8985f8c18f0a57b9020eaf80e87206fd5410bdaaa411f6fee6ab9e15",
+        "p95_ns": 387134,
+        "peak_rss_kib": 14336,
+        "rows": 2048,
+        "samples": 63
+      },
+      "direct": {
+        "evaluations": 2048,
+        "median_ns": 3018748,
+        "output_digest": "59157d6c8985f8c18f0a57b9020eaf80e87206fd5410bdaaa411f6fee6ab9e15",
+        "p95_ns": 3664933,
+        "peak_rss_kib": 14336,
+        "rows": 2048,
+        "samples": 63
+      },
+      "median_speedup": {
+        "adaptive": 5.683,
+        "bounded": 10.817
+      }
+    },
+    "unique": {
+      "adaptive": {
+        "evaluations": 2048,
+        "median_ns": 3102304,
+        "output_digest": "671c700922675c2dfee730cb56b9390e715fb1d6a4f760c316b3206e71fac747",
+        "p95_ns": 4260934,
+        "peak_rss_kib": 14336,
+        "rows": 2048,
+        "samples": 63
+      },
+      "bounded": {
+        "evaluations": 2048,
+        "median_ns": 3363620,
+        "output_digest": "671c700922675c2dfee730cb56b9390e715fb1d6a4f760c316b3206e71fac747",
+        "p95_ns": 4412021,
+        "peak_rss_kib": 14336,
+        "rows": 2048,
+        "samples": 63
+      },
+      "direct": {
+        "evaluations": 2048,
+        "median_ns": 2956945,
+        "output_digest": "671c700922675c2dfee730cb56b9390e715fb1d6a4f760c316b3206e71fac747",
+        "p95_ns": 3803763,
+        "peak_rss_kib": 14336,
+        "rows": 2048,
+        "samples": 63
+      },
+      "median_speedup": {
+        "adaptive": 0.953,
+        "bounded": 0.879
+      }
+    }
+  },
+  "environment": {
+    "cpu": "",
+    "cpus": 9,
+    "machine": "x86_64",
+    "python": "3.12.16",
+    "system": "Linux-6.18.64-x86_64-with-glibc2.41"
+  },
+  "repeats": 3,
+  "samples_each": 21,
+  "verification": {
+    "case_inputs": 14686,
+    "comparisons": 62174,
+    "distinct_script_inputs": 781,
+    "incorrect_script_only": 184,
+    "mismatches": 0
+  }
+}

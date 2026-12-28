@@ -1,0 +1,134 @@
+=== RUN   TestBatch
+    batch_test.go:112: real block witness/tx scripts=16 distinct=9 official structural rejects=0; compared=780520 (includes repeats and synthetic); mismatches=0
+--- PASS: TestBatch (0.55s)
+=== RUN   TestReset
+    batch_test.go:181: fresh vs Reset 500 executions, exact state, gas, stack and error
+--- PASS: TestReset (0.00s)
+=== RUN   TestEquivalent
+--- PASS: TestEquivalent (0.00s)
+=== RUN   TestReuse
+    reuse_test.go:64: observations 66559
+--- PASS: TestReuse (0.04s)
+=== RUN   TestBatch
+    batch_test.go:112: real block witness/tx scripts=16 distinct=9 official structural rejects=0; compared=780520 (includes repeats and synthetic); mismatches=0
+--- PASS: TestBatch (0.48s)
+=== RUN   TestReset
+    batch_test.go:181: fresh vs Reset 500 executions, exact state, gas, stack and error
+--- PASS: TestReset (0.00s)
+=== RUN   TestEquivalent
+--- PASS: TestEquivalent (0.00s)
+=== RUN   TestReuse
+    reuse_test.go:64: observations 66559
+--- PASS: TestReuse (0.03s)
+=== RUN   TestBatch
+    batch_test.go:112: real block witness/tx scripts=16 distinct=9 official structural rejects=0; compared=780520 (includes repeats and synthetic); mismatches=0
+--- PASS: TestBatch (0.44s)
+=== RUN   TestReset
+    batch_test.go:181: fresh vs Reset 500 executions, exact state, gas, stack and error
+--- PASS: TestReset (0.00s)
+=== RUN   TestEquivalent
+--- PASS: TestEquivalent (0.00s)
+=== RUN   TestReuse
+    reuse_test.go:64: observations 66559
+--- PASS: TestReuse (0.03s)
+=== RUN   TestBatch
+    batch_test.go:112: real block witness/tx scripts=16 distinct=9 official structural rejects=0; compared=780520 (includes repeats and synthetic); mismatches=0
+--- PASS: TestBatch (0.43s)
+=== RUN   TestReset
+    batch_test.go:181: fresh vs Reset 500 executions, exact state, gas, stack and error
+--- PASS: TestReset (0.00s)
+=== RUN   TestEquivalent
+--- PASS: TestEquivalent (0.00s)
+=== RUN   TestReuse
+    reuse_test.go:64: observations 66559
+--- PASS: TestReuse (0.03s)
+=== RUN   TestBatch
+    batch_test.go:112: real block witness/tx scripts=16 distinct=9 official structural rejects=0; compared=780520 (includes repeats and synthetic); mismatches=0
+--- PASS: TestBatch (0.43s)
+=== RUN   TestReset
+    batch_test.go:181: fresh vs Reset 500 executions, exact state, gas, stack and error
+--- PASS: TestReset (0.00s)
+=== RUN   TestEquivalent
+--- PASS: TestEquivalent (0.00s)
+=== RUN   TestReuse
+    reuse_test.go:64: observations 66559
+--- PASS: TestReuse (0.03s)
+goos: linux
+goarch: amd64
+pkg: research.local/neo
+cpu: AMD EPYC 9V74 80-Core Processor                
+BenchmarkReuse
+BenchmarkReuse/1/base
+BenchmarkReuse/1/base         	   91566	      1162 ns/op	    1024 B/op	      17 allocs/op
+BenchmarkReuse/1/base         	   95082	      1179 ns/op	    1024 B/op	      17 allocs/op
+BenchmarkReuse/1/base         	   96052	      1451 ns/op	    1024 B/op	      17 allocs/op
+BenchmarkReuse/1/base         	   94422	      1232 ns/op	    1024 B/op	      17 allocs/op
+BenchmarkReuse/1/base         	   88894	      1256 ns/op	    1024 B/op	      17 allocs/op
+BenchmarkReuse/1/map
+BenchmarkReuse/1/map          	   40689	      2962 ns/op	    4712 B/op	      29 allocs/op
+BenchmarkReuse/1/map          	   47742	      2327 ns/op	    4712 B/op	      29 allocs/op
+BenchmarkReuse/1/map          	   41749	      2829 ns/op	    4712 B/op	      29 allocs/op
+BenchmarkReuse/1/map          	   53632	      2369 ns/op	    4712 B/op	      29 allocs/op
+BenchmarkReuse/1/map          	   41803	      2819 ns/op	    4712 B/op	      29 allocs/op
+BenchmarkReuse/1/reuse
+BenchmarkReuse/1/reuse        	  122703	       869.9 ns/op	    1024 B/op	      17 allocs/op
+BenchmarkReuse/1/reuse        	  106892	      1050 ns/op	    1024 B/op	      17 allocs/op
+BenchmarkReuse/1/reuse        	  128740	       882.7 ns/op	    1024 B/op	      17 allocs/op
+BenchmarkReuse/1/reuse        	  129055	       860.1 ns/op	    1024 B/op	      17 allocs/op
+BenchmarkReuse/1/reuse        	  126244	       865.3 ns/op	    1024 B/op	      17 allocs/op
+BenchmarkReuse/4/base
+BenchmarkReuse/4/base         	   25455	      4898 ns/op	    4224 B/op	      65 allocs/op
+BenchmarkReuse/4/base         	   25376	      4757 ns/op	    4224 B/op	      65 allocs/op
+BenchmarkReuse/4/base         	   22812	      4708 ns/op	    4224 B/op	      65 allocs/op
+BenchmarkReuse/4/base         	   24439	      4700 ns/op	    4224 B/op	      65 allocs/op
+BenchmarkReuse/4/base         	   25254	      4641 ns/op	    4224 B/op	      65 allocs/op
+BenchmarkReuse/4/map
+BenchmarkReuse/4/map          	   32386	      3595 ns/op	    5608 B/op	      29 allocs/op
+BenchmarkReuse/4/map          	   28294	      4228 ns/op	    5608 B/op	      29 allocs/op
+BenchmarkReuse/4/map          	   32544	      3635 ns/op	    5608 B/op	      29 allocs/op
+BenchmarkReuse/4/map          	   28044	      4302 ns/op	    5608 B/op	      29 allocs/op
+BenchmarkReuse/4/map          	   29985	      3976 ns/op	    5608 B/op	      29 allocs/op
+BenchmarkReuse/4/reuse
+BenchmarkReuse/4/reuse        	   79204	      1408 ns/op	    1920 B/op	      17 allocs/op
+BenchmarkReuse/4/reuse        	   71632	      1596 ns/op	    1920 B/op	      17 allocs/op
+BenchmarkReuse/4/reuse        	   81183	      1416 ns/op	    1920 B/op	      17 allocs/op
+BenchmarkReuse/4/reuse        	   70944	      1580 ns/op	    1920 B/op	      17 allocs/op
+BenchmarkReuse/4/reuse        	   83180	      1406 ns/op	    1920 B/op	      17 allocs/op
+BenchmarkReuse/16/base
+BenchmarkReuse/16/base        	    5118	     32840 ns/op	   17152 B/op	     257 allocs/op
+BenchmarkReuse/16/base        	    5661	     19079 ns/op	   17152 B/op	     257 allocs/op
+BenchmarkReuse/16/base        	    6360	     19248 ns/op	   17152 B/op	     257 allocs/op
+BenchmarkReuse/16/base        	    7072	     18782 ns/op	   17152 B/op	     257 allocs/op
+BenchmarkReuse/16/base        	    5726	     22592 ns/op	   17152 B/op	     257 allocs/op
+BenchmarkReuse/16/map
+BenchmarkReuse/16/map         	   13269	      8717 ns/op	    9320 B/op	      29 allocs/op
+BenchmarkReuse/16/map         	   12603	      9530 ns/op	    9320 B/op	      29 allocs/op
+BenchmarkReuse/16/map         	   13708	      8937 ns/op	    9320 B/op	      29 allocs/op
+BenchmarkReuse/16/map         	   12367	      9551 ns/op	    9320 B/op	      29 allocs/op
+BenchmarkReuse/16/map         	   13290	      8853 ns/op	    9320 B/op	      29 allocs/op
+BenchmarkReuse/16/reuse
+BenchmarkReuse/16/reuse       	   29863	      3717 ns/op	    5632 B/op	      17 allocs/op
+BenchmarkReuse/16/reuse       	   33626	      3465 ns/op	    5632 B/op	      17 allocs/op
+BenchmarkReuse/16/reuse       	   32634	      3704 ns/op	    5632 B/op	      17 allocs/op
+BenchmarkReuse/16/reuse       	   34074	      3451 ns/op	    5632 B/op	      17 allocs/op
+BenchmarkReuse/16/reuse       	   32528	      3617 ns/op	    5632 B/op	      17 allocs/op
+BenchmarkReuse/unique/base
+BenchmarkReuse/unique/base    	   27553	      4482 ns/op	    4864 B/op	       1 allocs/op
+BenchmarkReuse/unique/base    	   26648	      4306 ns/op	    4864 B/op	       1 allocs/op
+BenchmarkReuse/unique/base    	   26192	      4372 ns/op	    4864 B/op	       1 allocs/op
+BenchmarkReuse/unique/base    	   24430	      4327 ns/op	    4864 B/op	       1 allocs/op
+BenchmarkReuse/unique/base    	   27322	      4347 ns/op	    4864 B/op	       1 allocs/op
+BenchmarkReuse/unique/map
+BenchmarkReuse/unique/map     	    2941	     40045 ns/op	   42683 B/op	     270 allocs/op
+BenchmarkReuse/unique/map     	    3499	     32641 ns/op	   42683 B/op	     270 allocs/op
+BenchmarkReuse/unique/map     	    2707	     40889 ns/op	   42683 B/op	     270 allocs/op
+BenchmarkReuse/unique/map     	    3505	     31215 ns/op	   42683 B/op	     270 allocs/op
+BenchmarkReuse/unique/map     	    2635	     45304 ns/op	   42683 B/op	     270 allocs/op
+BenchmarkReuse/unique/reuse
+BenchmarkReuse/unique/reuse   	   21330	      5671 ns/op	    4864 B/op	       1 allocs/op
+BenchmarkReuse/unique/reuse   	   21278	      5984 ns/op	    4864 B/op	       1 allocs/op
+BenchmarkReuse/unique/reuse   	   20284	      5779 ns/op	    4864 B/op	       1 allocs/op
+BenchmarkReuse/unique/reuse   	   18906	      5654 ns/op	    4864 B/op	       1 allocs/op
+BenchmarkReuse/unique/reuse   	   21102	      5515 ns/op	    4864 B/op	       1 allocs/op
+PASS
+ok  	research.local/neo	12.053s
