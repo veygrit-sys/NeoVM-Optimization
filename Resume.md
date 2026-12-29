@@ -1,5 +1,11 @@
 # Five-minute offline reproduction
 
+## Research paper — 29 December 2026
+
+**[Context-Safe Structural Validation and Adaptive Reuse for NeoVM (PDF, English / Japanese, 6 pages)](papers/NeoVM_Research_Preprint_Bilingual_20261229.pdf)**
+
+Technical preprint summarizing the existing reproducible research, measured results, formal-model scope, and unresolved limitations. English first, Japanese second. Not peer-reviewed; no grant award or production integration is claimed. SHA-256: `d5ced714416413d674d62aaced8f7312c1911ffa8ef356841941ebc816e3c8db`.
+
 From the repository root with Python 3.12 and standard library:
 
 ```sh
